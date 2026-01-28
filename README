@@ -1,2 +1,93 @@
 Base de données dans api/config à importer dans le serveur
 Je n'ai pas eu le temps de finir totalement le travail car j'avais mal compris les consignes, les autres ont du me réexpliquer en fin de matinée.
+
+# RestFull_php - API de Gestion de Films
+
+Ce projet consiste en la création d'une **API RESTful en PHP** dédiée à la consultation d'une base de données cinématographique. Il inclut également une interface d'administration pour la gestion des données.
+
+## 📋 Table des Matières
+
+- [Objectifs](#-objectifs)
+- [Architecture de la Base de Données](#-architecture-de-la-base-de-données)
+- [Fonctionnalités](#-fonctionnalités)
+- [Technologies Utilisées](#-technologies-utilisées)
+- [Installation et Configuration](#-installation-et-configuration)
+- [Auteurs](#-auteurs)
+
+## 🎯 Objectifs
+
+L'objectif principal est de fournir un accès aux données des films via une architecture REST.
+* [cite_start]**API Publique** : Accès en **lecture seule** aux informations des films, acteurs, et réalisateurs[cite: 144].
+* [cite_start]**Interface Admin** : Une page dédiée permettant de modifier la base de données (CRUD)[cite: 146].
+
+## 🗄 Architecture de la Base de Données
+
+[cite_start]Le projet s'articule autour de plusieurs tables relationnelles[cite: 144, 145, 146]:
+
+### Tables Principales
+* **films** : Informations générales (titre, synopsis, année, durée).
+* **genres** : Catégories (Action, Drame, Comédie, etc.). Chaque film est lié à un genre.
+* **réalisateurs** : Identité et détails des réalisateurs.
+* **acteurs** : Identité (date de naissance, date de décès).
+    * *Relation* : Un système Many-to-Many est en place entre `films` et `acteurs`.
+* **support** : Type de support physique et numéro de série.
+
+### Tables Client & Gestion
+* **avis** : Permet de noter les films (vu/non vu, note).
+* **version** : Gestion du versioning de la base/app.
+
+## 🚀 Fonctionnalités
+
+### API REST (Lecture)
+L'API expose les données au format JSON :
+* Listing des films avec filtres.
+* Détails d'un film (incluant genre, réalisateur et casting).
+* Recherche d'acteurs et de réalisateurs.
+
+### Administration (Écriture)
+Une interface web permet aux administrateurs de :
+* Ajouter, modifier ou supprimer des films, acteurs et réalisateurs.
+* Gérer les associations (casting).
+* [cite_start]**Note technique** : Les modifications en base de données utilisent des **Transactions PDO** pour garantir l'intégrité des données[cite: 146].
+
+## 🛠 Technologies Utilisées
+
+* **Langage** : PHP (Natif, sans framework lourd).
+* **Base de données** : MySQL / MariaDB.
+* [cite_start]**Accès aux données** : `PDO` (PHP Data Objects) avec gestion des erreurs et transactions[cite: 146].
+* **Architecture** : RESTful.
+
+## ⚙ Installation et Configuration
+
+1.  **Cloner le projet**
+    ```bash
+    git clone [https://github.com/UnicornOfTheNight/RestFull_php.git](https://github.com/UnicornOfTheNight/RestFull_php.git)
+    cd RestFull_php
+    ```
+
+2.  **Base de données**
+    * Créez une base de données (ex: `cinema_db`).
+    * Importez le script SQL fourni (souvent situé dans un dossier `/sql` ou à la racine) pour créer les tables `films`, `genres`, `acteurs`, `réalisateurs`, etc.
+
+3.  **Configuration**
+    * Configurez la connexion PDO dans votre fichier de configuration PHP (ex: `config.php` ou `db.php`) :
+    ```php
+    $host = 'localhost';
+    $db   = 'cinema_db';
+    $user = 'root';
+    $pass = '';
+    // Connexion PDO avec gestion d'erreurs activée
+    ```
+
+4.  **Lancement**
+    * Via un serveur local (WAMP/XAMPP/MAMP) ou le serveur interne PHP :
+    ```bash
+    php -S localhost:8000
+    ```
+
+## 👤 Auteurs
+
+* **UnicornOfTheNight**
+
+---
+*Projet réalisé dans le cadre d'un exercice de formation PHP/API.*
